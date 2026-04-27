@@ -1,0 +1,38 @@
+{
+  "simulated_days": 30,
+  "optimized_total_kwh": 250.8611,
+  "baseline_total_kwh": 345.769,
+  "energy_saved_kwh": 94.9079,
+  "cost_saved_myr": 54.0975,
+  "co2_saved_kg": 58.8429,
+  "room_breakdown_kwh": {
+    "Bedroom": 224.4013,
+    "Kitchen": 6.3428,
+    "Living Room": 20.117
+  },
+  "device_breakdown_kwh": {
+    "light": 3.4148,
+    "fan": 11.838,
+    "smart_plug": 18.875,
+    "ac": 216.7333
+  },
+  "top_rules": {
+    "R1_EMPTY_LIGHT_OFF": 94,
+    "R3_BRIGHTNESS_LIGHT_OFF": 30,
+    "R4_SLEEP_AC_ECO": 30,
+    "R4_SLEEP_FAN_REDUCE": 1
+  },
+  "learning_summary": {
+    "Kitchen": [
+      "Kitchen: user often returned within 7 minutes, auto-off delay adjusted to 6 minutes.",
+      "Kitchen: user often returned within 7 minutes, auto-off delay adjusted to 7 minutes."
+    ]
+  },
+  "insights": [
+    "Bedroom contributed 89.5% of optimized household energy use.",
+    "ac remained the highest-consuming device category under optimized operation.",
+    "The system executed 155 automation actions across 30 simulated days.",
+    "Kitchen: user often returned within 7 minutes, auto-off delay adjusted to 6 minutes.",
+    "Kitchen: user often returned within 7 minutes, auto-off delay adjusted to 7 minutes."
+  ]
+}

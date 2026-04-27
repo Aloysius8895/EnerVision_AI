@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EnerVision AI | Playable Home Energy Engine</title>
+    <meta
+      name="description"
+      content="A playable, interactive home energy engine. Find the waste before tonight."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.179.1/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.179.1/examples/jsm/",
+          "animejs": "/node_modules/animejs/dist/modules/index.js"
+        }
+      }
+    </script>
+  </head>
+  <body data-template="home">
+    <div class="page">
+      <!-- ============== INTRO OVERLAY ============== -->
+      <section class="intro-overlay" id="introOverlay">
+        <div class="intro-card">
+          <div class="eyebrow">EnerVision AI</div>
+          <h1>
+            Your home may waste
+            <span id="hookWaste" class="accent-red">RM84</span>
+            every month<span class="accent-red-dot">.</span>
+          </h1>
+          <p>
+            Can you find the waste before tonight? Start with a fully closed house.
+            Click one zone, cut that part open, and see exactly where the electricity goes.
+          </p>
+          <div class="intro-pills">
+            <span><i class="dot dot-cyan"></i>Closed house first</span>
+            <span><i class="dot dot-green"></i>Click-to-reveal zones</span>
+            <span><i class="dot dot-yellow"></i>Pull-to-shape builder</span>
+          </div>
+          <div class="button-row">
+            <button id="enterHouseButton" class="primary-button">Enter the House</button>
+            <button id="heroLocationButton" class="ghost-button">Shape My House</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============== SITE HEADER ============== -->
+      <header id="site-header" class="layout-container ui-overlay">
+        <div id="site-header-content">
+          <h1 class="heading-logo header-logo">
+            <a href="#intro">
+              <span class="logo-mark">E</span>
+              <span class="logo-word">EnerVision<span class="accent-red-dot">.</span></span>
+              <span class="visually-hidden">EnerVision AI</span>
+            </a>
+            <label class="ui-select ui-input docs-info-version">
+              <select aria-label="View mode">
+                <option>v1.0 — Playable</option>
+                <option>v0.9 — Insights</option>
+                <option>v0.5 — Sandbox</option>
+              </select>
+            </label>
+          </h1>
+          <nav id="site-menu">
+            <ul>
+              <li><a class="main-nav-link" href="#intro"><span>Home</span></a></li>
+              <li><a class="main-nav-link" href="#features"><span>Features</span></a></li>
+              <li><a class="main-nav-link" href="#houseSection"><span>House</span></a></li>
+              <li><a class="main-nav-link" href="#profileSection"><span>Profile</span></a></li>
+              <li><a class="main-nav-link nav-link-retractable" href="#modules"><span>Modules</span></a></li>
+              <li><a class="main-nav-link nav-link-retractable" href="#social"><span>Social</span></a></li>
+              <li>
+                <a class="main-nav-link sponsor-button" href="#get-started" title="Start saving">
+                  <span class="dot dot-red"></span><span>Start Saving</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+          <button id="toggle-site-menu" class="ui-input trigger-pane" title="Toggle menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </header>
+
+      <main id="home" class="layout-container">
+        <!-- ============== HERO ============== -->
+        <section id="intro" data-chapter="intro" data-label="HEADING">
+          <div class="home-section text-layout">
+            <div class="home-section-content">
+              <div class="home-section-text home-section-text-short">
+                <h2>
+                  All-in-one <br />home energy <br />engine<span class="accent-red-dot">.</span>
+                </h2>
+                <p>
+                  A playable, interactive way to <br />
+                  <span class="animate-anything-wrapper">
+                    <span class="animate-anything">find waste</span><span class="animate-anything-dot">.</span>
+                  </span>
+                </p>
+              </div>
+              <div class="fixed-container heading-links">
+                <div class="layout-container">
+                  <div class="ui-group">
+                    <pre class="npm-install"><code>RM312<span class="muted"> / month — </span><span class="accent-red">RM84 wasted</span></code></pre>
+                    <button class="learn-more ui-input ui-button" id="heroProfileButton">
+                      Learn more
+                      <span class="arrow">↓</span>
+                    </button>
+                  </div>
+                  <div class="heading-sponsors text-layout">
+                    <span class="text-xxs">Powered by</span>
+                    <ul class="powered-by-list">
+                      <li>three.js</li>
+                      <li>anime.js</li>
+                      <li>EnerVision Engine</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="section-spacer"></div>
+        </section>
+
+        <!-- ============== TOOLBOX (sticky pinned) ============== -->
+        <section id="toolbox" class="home-section-container home-section-light" data-chapter="toolbox" data-label="TOOLBOX">
+          <div class="home-section fixed-section">
+            <div class="home-section-content">
+              <div class="home-section-text text-layout home-section-text-short">
+                <h2 class="section-heading text-xxl">The complete <br />home energy <br />toolbox</h2>
+                <p class="section-sub-heading">
+                  Break free from monthly-bill guesswork and see exactly where the electricity goes — one click at a time.
+                </p>
+              </div>
+              <div class="toolbox-labels-container layout-container">
+                <div class="toolbox-labels">
+                  <ul class="toolbox-labels-left">
+                    <li><i class="dot dot-cyan"></i>Closed-shell house</li>
+                    <li><i class="dot dot-green"></i>Click-to-reveal zones</li>
+                    <li><i class="dot dot-yellow"></i>Manual sculpt sliders</li>
+                    <li><i class="dot dot-blue"></i>Per-device cost split</li>
+                    <li><i class="dot dot-purple"></i>Daily loop & streaks</li>
+                  </ul>
+                  <ul class="toolbox-labels-right">
+                    <li><i class="dot dot-red"></i>Waste detection</li>
+                    <li><i class="dot dot-cyan"></i>Eco-model swap</li>
+                    <li><i class="dot dot-green"></i>Friend leaderboard</li>
+                    <li><i class="dot dot-yellow"></i>Mission board</li>
+                    <li><i class="dot dot-blue"></i>Live monthly bill</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="section-spacer"></div>
+          <div class="section-spacer"></div>
+        </section>
+
+        <!-- ============== FEATURES GALLERY ============== -->
+        <section id="features" class="features-gallery" data-label="FEATURES">
+
+          <!-- Feature 1: Hero status (preserves all metric IDs) -->
+          <section id="status" class="home-section feature-section text-layout color-getting-started" data-chapter="status" data-demo="status">
+            <div class="home-section-content">
+              <div class="home-section-text">
+                <div class="home-section-text-heading">
+                  <div class="eyebrow"><i class="dot dot-cyan"></i>Live status</div>
+                  <h2>Your house, <br />on a single card.</h2>
+                  <p>
+                    Bill, rank and daily loop in one glance. Every change to your profile or house feeds back to these numbers in real time.
+                  </p>
+                </div>
+                <ul class="feature-links">
+                  <li><a href="#houseSection"><span class="arrow">→</span> Open the dollhouse</a></li>
+                  <li><a href="#profileSection"><span class="arrow">→</span> Shape my house</a></li>
+                  <li><a href="#daily"><span class="arrow">→</span> Today's saver loop</a></li>
+                </ul>
+              </div>
+              <div class="feature-section-demo-wrapper">
+                <div class="feature-section-demo">
+                  <div class="status-board">
+                    <article class="metric-card">
+                      <span class="metric-label"><i class="dot dot-cyan"></i>Monthly Bill</span>
+                      <strong id="monthlyBillValue">RM312</strong>
+                      <span id="billDeltaValue" class="metric-sub">RM84 wasted vs efficient setup</span>
+                    </article>
+                    <article class="metric-card">
+                      <span class="metric-label"><i class="dot dot-green"></i>Efficiency Rank</span>
+                      <strong id="rankValue">Top 30%</strong>
+                      <span id="rankSubValue" class="metric-sub positive">Better than 70% of similar homes</span>
+                    </article>
+                    <article class="metric-card">
+                      <span class="metric-label"><i class="dot dot-yellow"></i>Daily Loop</span>
+                      <strong id="dailyLoopMiniValue">AC left on overnight</strong>
+                      <span class="metric-sub">Come back daily for one fix</span>
+                    </article>
+                    <article class="metric-card lens-card">
+                      <span class="metric-label"><i class="dot dot-red"></i>Live Load</span>
+                      <strong id="lensCenterValue">RM312</strong>
+                      <span class="metric-sub">live monthly load</span>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Feature 2: Profile Builder -->
+          <section id="profileSection" class="home-section feature-section text-layout color-utils" data-chapter="profile" data-demo="profile">
+            <div class="home-section-content">
+              <div class="home-section-text">
+                <div class="home-section-text-heading">
+                  <div class="eyebrow"><i class="dot dot-yellow"></i>Manual sculpt</div>
+                  <h2>Pull the house <br />by hand.</h2>
+                  <p>
+                    No map, no address, no geolocation. Drag sliders to set width, depth, roof
+                    and rooms — the dollhouse rebuilds from your taste, not from a lookup.
+                  </p>
+                </div>
+                <ul class="feature-links">
+                  <li><a href="#houseSection"><span class="arrow">→</span> See it in 3D</a></li>
+                  <li><a href="#status"><span class="arrow">→</span> Watch the bill move</a></li>
+                </ul>
+                <div id="mapsStatusMessage" class="status-message neutral">
+                  Drag the sliders to pull the house wider, deeper, taller or flatter. The dollhouse rebuilds from your own taste.
+                </div>
+              </div>
+
+              <div class="feature-section-demo-wrapper">
+                <div class="feature-section-demo">
+                  <article class="panel control-panel">
+                    <div class="eyebrow"><i class="dot dot-yellow"></i>Sculpt</div>
+                    <label class="field">
+                      <span>House Width</span>
+                      <input id="houseWidthInput" type="range" min="18" max="32" step="1" value="24" />
+                    </label>
+                    <label class="field">
+                      <span>House Depth</span>
+                      <input id="houseDepthInput" type="range" min="14" max="24" step="1" value="18" />
+                    </label>
+                    <label class="field">
+                      <span>Roof Height</span>
+                      <input id="roofHeightInput" type="range" min="1" max="6" step="0.5" value="2.5" />
+                    </label>
+                    <label class="field">
+                      <span>Garage Size</span>
+                      <input id="garageSizeInput" type="range" min="0" max="7" step="0.5" value="5.5" />
+                    </label>
+                    <div class="field-row">
+                      <label class="field">
+                        <span>Style</span>
+                        <select id="themeInput">
+                          <option value="tropical" selected>Tropical</option>
+                          <option value="temperate">Temperate</option>
+                          <option value="urban">Urban</option>
+                        </select>
+                      </label>
+                      <label class="field">
+                        <span>Roof</span>
+                        <select id="roofStyleInput">
+                          <option value="pitched" selected>Pitched</option>
+                          <option value="flat">Flat</option>
+                        </select>
+                      </label>
+                    </div>
+                    <div class="button-row compact">
+                      <button id="applyModelShapeButton" class="primary-button">Pull Model</button>
+                      <button id="resetHouseButton" class="ghost-button">Reset</button>
+                    </div>
+                  </article>
+
+                  <article class="panel household-panel">
+                    <div class="eyebrow"><i class="dot dot-blue"></i>Household</div>
+                    <div class="profile-grid">
+                      <label class="field">
+                        <span>Dwelling</span>
+                        <select id="dwellingTypeInput">
+                          <option value="townhouse">Townhouse</option>
+                          <option value="apartment">Apartment</option>
+                          <option value="detached">Detached</option>
+                          <option value="duplex">Duplex</option>
+                        </select>
+                      </label>
+                      <label class="field">
+                        <span>Floors</span>
+                        <select id="floorsInput">
+                          <option value="2">2</option>
+                          <option value="1">1</option>
+                          <option value="3">3</option>
+                        </select>
+                      </label>
+                      <label class="field">
+                        <span>Bedrooms</span>
+                        <select id="bedroomsInput">
+                          <option value="1">1</option>
+                          <option value="2" selected>2</option>
+                          <option value="3">3</option>
+                          <option value="4">4+</option>
+                        </select>
+                      </label>
+                      <label class="field">
+                        <span>Bathrooms</span>
+                        <select id="bathroomsInput">
+                          <option value="1">1</option>
+                          <option value="2" selected>2</option>
+                          <option value="3">3+</option>
+                        </select>
+                      </label>
+                      <label class="field">
+                        <span>Residents</span>
+                        <select id="residentsInput">
+                          <option value="1">1</option>
+                          <option value="2">2</option>
+                          <option value="3" selected>3</option>
+                          <option value="4">4</option>
+                          <option value="5">5+</option>
+                        </select>
+                      </label>
+                      <label class="field">
+                        <span>Cooking</span>
+                        <select id="cookingStyleInput">
+                          <option value="light">Light</option>
+                          <option value="daily" selected>Daily</option>
+                          <option value="heavy">Heavy</option>
+                        </select>
+                      </label>
+                      <label class="field">
+                        <span>Garage</span>
+                        <select id="garageInput">
+                          <option value="yes" selected>Yes</option>
+                          <option value="no">No</option>
+                        </select>
+                      </label>
+                      <label class="field">
+                        <span>EV</span>
+                        <select id="evInput">
+                          <option value="no" selected>No</option>
+                          <option value="yes">Yes</option>
+                        </select>
+                      </label>
+                      <label class="field">
+                        <span>Laundry</span>
+                        <select id="laundryInput">
+                          <option value="yes" selected>Yes</option>
+                          <option value="no">No</option>
+                        </select>
+                      </label>
+                    </div>
+                    <div class="button-row compact">
+                      <button id="applyHouseholdProfileButton" class="primary-button">Generate My House</button>
+                      <button id="resetHouseholdProfileButton" class="ghost-button">Reset</button>
+                    </div>
+                  </article>
+
+                  <article class="panel insight-panel">
+                    <div class="eyebrow"><i class="dot dot-green"></i>Generated facts</div>
+                    <div id="locationFactsList" class="facts-list"></div>
+                  </article>
+
+                  <article class="panel map-panel">
+                    <div class="panel-header">
+                      <div>
+                        <div class="eyebrow"><i class="dot dot-cyan"></i>Pull guide</div>
+                        <h3 id="mapTitle">How to Shape the House</h3>
+                      </div>
+                      <span id="mapSubtitle" class="panel-subtitle">Manual-only</span>
+                    </div>
+                    <div id="mapCanvas" class="map-canvas placeholder-panel">
+                      Pull width and depth first, then tune roof height, then adjust rooms and appliances.
+                    </div>
+                  </article>
+
+                  <article class="panel street-panel">
+                    <div class="panel-header">
+                      <div>
+                        <div class="eyebrow"><i class="dot dot-red"></i>Customization focus</div>
+                        <h3 id="streetViewTitle">What You Can Pull</h3>
+                      </div>
+                      <span id="streetViewSubtitle" class="panel-subtitle">Live geometry + live energy</span>
+                    </div>
+                    <div id="streetViewCanvas" class="street-canvas placeholder-panel">
+                      Width, depth, roof, garage, floors and appliances all feed back into the 3D house and bill instantly.
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Feature 3: 3D Dollhouse -->
+          <section id="houseSection" class="home-section feature-section text-layout color-animation" data-chapter="house" data-demo="house">
+            <div class="home-section-content">
+              <div class="home-section-text">
+                <div class="home-section-text-heading">
+                  <div class="eyebrow"><i class="dot dot-blue"></i>Self-built dollhouse</div>
+                  <h2>Open it up, <br />one zone at a time.</h2>
+                  <p>
+                    The house starts fully closed. Drag to orbit, scroll to zoom, click one
+                    roof or facade section to cut open just that local area.
+                  </p>
+                </div>
+                <div class="button-row compact wrap">
+                  <button id="autoModeButton" class="primary-button">Regenerate</button>
+                  <button id="areaSelectButton" class="ghost-button">Area Select</button>
+                  <button id="resetCameraButton" class="ghost-button">Reset Camera</button>
+                  <button id="closeRevealButton" class="ghost-button">Close House</button>
+                </div>
+                <ul class="feature-links">
+                  <li><a href="#zones"><span class="arrow">→</span> Inspect a zone</a></li>
+                  <li><a href="#profileSection"><span class="arrow">→</span> Reshape it</a></li>
+                </ul>
+              </div>
+
+              <div class="feature-section-demo-wrapper">
+                <div class="feature-section-demo">
+                  <article class="panel house-stage-panel">
+                    <div class="scene-toolbar">
+                      <div class="button-row compact wrap">
+                        <button class="zone-chip active" data-zone-id="none">Closed</button>
+                        <button class="zone-chip" data-zone-id="living">Living</button>
+                        <button class="zone-chip" data-zone-id="kitchen">Kitchen</button>
+                        <button class="zone-chip" data-zone-id="bedroom">Bedroom</button>
+                        <button class="zone-chip" data-zone-id="bathroom">Bathroom</button>
+                        <button class="zone-chip" data-zone-id="utility">Laundry</button>
+                        <button class="zone-chip" data-zone-id="garage">Garage</button>
+                      </div>
+                      <div id="floatingNote" class="floating-note">Drag to orbit, scroll to zoom, click a shell section to open it.</div>
+                    </div>
+
+                    <div class="three-house-stage">
+                      <div id="threeHouseViewport" class="three-house-viewport"></div>
+                      <div id="selectionHud" class="selection-hud hidden">
+                        <div class="selection-pill">Area select active. Drag a box across the house.</div>
+                        <div id="selectionBox" class="selection-box hidden"></div>
+                      </div>
+                      <div class="three-house-overlay">
+                        <div class="overlay-pill"><i class="dot dot-blue"></i>Self-built 3D dollhouse</div>
+                        <div class="overlay-meta" id="overlayMeta">Closed shell — click to open</div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Feature 4: Zone Inspector -->
+          <section id="zones" class="home-section feature-section text-layout color-svg" data-chapter="zones" data-demo="zones">
+            <div class="home-section-content">
+              <div class="home-section-text">
+                <div class="home-section-text-heading">
+                  <div class="eyebrow"><i class="dot dot-purple"></i>Zone inspector</div>
+                  <h2>Every device, <br />every ringgit.</h2>
+                  <p>
+                    Click a panel on the house to cut open that local area. Inspect each device,
+                    swap to an eco model, or just turn it off and watch the bill shrink.
+                  </p>
+                </div>
+                <ul class="feature-links">
+                  <li><a href="#houseSection"><span class="arrow">→</span> Pick a zone in 3D</a></li>
+                  <li><a href="#daily"><span class="arrow">→</span> Today's loop</a></li>
+                </ul>
+              </div>
+
+              <div class="feature-section-demo-wrapper">
+                <div class="feature-section-demo">
+                  <article class="panel inspector-panel">
+                    <div class="eyebrow"><i class="dot dot-purple"></i>Zone / Device detail</div>
+                    <h3 id="inspectorTitle">House Closed</h3>
+                    <p id="inspectorDescription">
+                      Click a shell panel on the house to cut open that local area.
+                    </p>
+                    <div class="inspector-stats">
+                      <div>
+                        <span>Local Monthly Cost</span>
+                        <strong id="inspectorCost">RM0</strong>
+                      </div>
+                      <div>
+                        <span>Status</span>
+                        <strong id="inspectorStatus">Closed</strong>
+                      </div>
+                    </div>
+                    <label class="field">
+                      <span id="progressivePromptLabel">Select a zone first</span>
+                      <div id="progressivePromptOptions" class="button-row compact wrap"></div>
+                    </label>
+                    <div class="button-row compact">
+                      <button id="togglePowerButton" class="primary-button" disabled>Turn Off</button>
+                      <button id="upgradeButton" class="ghost-button" disabled>Switch to Eco Model</button>
+                    </div>
+                  </article>
+
+                  <article class="panel breakdown-panel">
+                    <div class="eyebrow"><i class="dot dot-cyan"></i>Current zone breakdown</div>
+                    <div id="roomBreakdownList" class="facts-list compact-list"></div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Feature 5: Daily loop -->
+          <section id="daily" class="home-section feature-section text-layout color-timeline" data-chapter="daily" data-demo="daily">
+            <div class="home-section-content">
+              <div class="home-section-text">
+                <div class="home-section-text-heading">
+                  <div class="eyebrow"><i class="dot dot-yellow"></i>Daily loop</div>
+                  <h2>Come back <br />every day.</h2>
+                  <p>
+                    One behavior-based insight per day. Keep your saver streak alive and
+                    catch waste before it shows up on the bill.
+                  </p>
+                </div>
+                <ul class="feature-links">
+                  <li><a href="#social"><span class="arrow">→</span> Compare with friends</a></li>
+                  <li><a href="#zones"><span class="arrow">→</span> Fix the source</a></li>
+                </ul>
+              </div>
+
+              <div class="feature-section-demo-wrapper">
+                <div class="feature-section-demo">
+                  <article class="panel retention-card warm">
+                    <div class="eyebrow"><i class="dot dot-yellow"></i>Today</div>
+                    <h3 id="dailyLoopTitle">Last night your AC ran 12% longer than usual.</h3>
+                    <p id="dailyLoopDescription">
+                      Return every day to catch one waste pattern and keep your saver streak alive.
+                    </p>
+                    <h3 id="retentionTitle">Last night your AC ran 12% longer than usual.</h3>
+                    <p id="retentionDescription">
+                      Come back tomorrow for another behavior-based insight and keep your saver streak going.
+                    </p>
+                    <div class="streak-pill" id="streakPill">4-day saver streak</div>
+                  </article>
+
+                  <article class="panel retention-card">
+                    <div class="eyebrow"><i class="dot dot-green"></i>Mission board</div>
+                    <div id="missionList" class="mission-list"></div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Feature 6: Social -->
+          <section id="social" class="home-section feature-section text-layout color-draggable" data-chapter="social" data-demo="social">
+            <div class="home-section-content">
+              <div class="home-section-text">
+                <div class="home-section-text-heading">
+                  <div class="eyebrow"><i class="dot dot-red"></i>Social loop</div>
+                  <h2>Beat your <br />friends.</h2>
+                  <p>
+                    Compare your monthly waste with friends and similar homes. The leaderboard
+                    is the easiest reason to come back tomorrow.
+                  </p>
+                </div>
+                <ul class="feature-links">
+                  <li><a href="#daily"><span class="arrow">→</span> Today's mission</a></li>
+                  <li><a href="#status"><span class="arrow">→</span> See your rank</a></li>
+                </ul>
+              </div>
+
+              <div class="feature-section-demo-wrapper">
+                <div class="feature-section-demo">
+                  <article class="panel retention-card">
+                    <div class="panel-header">
+                      <div>
+                        <div class="eyebrow"><i class="dot dot-red"></i>Leaderboard</div>
+                        <h3>Friends + similar homes</h3>
+                      </div>
+                      <div class="button-row compact">
+                        <button class="chip active" data-leaderboard="friends">Friends</button>
+                        <button class="chip" data-leaderboard="similar">Similar Homes</button>
+                      </div>
+                    </div>
+                    <div id="leaderboardList" class="leaderboard-list"></div>
+                  </article>
+
+                  <article class="panel retention-card">
+                    <div class="eyebrow"><i class="dot dot-cyan"></i>Hero preview</div>
+                    <div id="heroLeaderboardPreview" class="hero-leaderboard-preview"></div>
+                    <div class="hero-notes">
+                      <span id="houseModeValue">Default detailed house model</span>
+                      <span id="locationStatusBadge">Manual sculpt mode</span>
+                    </div>
+                    <div class="button-row compact">
+                      <button id="heroHouseButton" class="ghost-button">Jump to House</button>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <div class="section-spacer"></div>
+
+        <!-- ============== MODULES (sticky) ============== -->
+        <section id="modules" class="home-section-container home-section-light" data-chapter="modules" data-label="MODULES">
+          <section class="home-section fixed-section">
+            <div class="home-section-content">
+              <div class="home-section-text text-layout home-section-text-short">
+                <h2 class="section-heading text-xxl">A modular <br />monthly bill.</h2>
+                <p class="section-sub-heading">
+                  Every device contributes a slice. Trim the slices that hurt the most.
+                </p>
+              </div>
+            </div>
+          </section>
+          <div class="section-spacer"></div>
+          <div class="section-spacer"></div>
+        </section>
+
+        <!-- ============== GET STARTED ============== -->
+        <section id="get-started" data-chapter="get-started" data-label="GET_STARTED">
+          <div class="section-spacer"></div>
+          <section class="home-section text-layout">
+            <div class="home-section-content home-section-centered">
+              <div class="home-section-text home-section-centered">
+                <h2 class="text-xxxl">Start saving<span class="accent-red-dot">.</span></h2>
+                <p>Jump into any part of the engine.</p>
+              </div>
+              <ul class="links-list links-list-grid">
+                <li><a href="#intro"><span class="dot dot-cyan"></span>Hero<span class="arrow">→</span></a></li>
+                <li><a href="#status"><span class="dot dot-cyan"></span>Status<span class="arrow">→</span></a></li>
+                <li><a href="#profileSection"><span class="dot dot-yellow"></span>Profile<span class="arrow">→</span></a></li>
+                <li><a href="#houseSection"><span class="dot dot-blue"></span>3D House<span class="arrow">→</span></a></li>
+                <li><a href="#zones"><span class="dot dot-purple"></span>Zones<span class="arrow">→</span></a></li>
+                <li><a href="#daily"><span class="dot dot-yellow"></span>Daily Loop<span class="arrow">→</span></a></li>
+                <li><a href="#social"><span class="dot dot-red"></span>Social<span class="arrow">→</span></a></li>
+                <li><a href="#modules"><span class="dot dot-green"></span>Modules<span class="arrow">→</span></a></li>
+              </ul>
+            </div>
+          </section>
+        </section>
+
+        <!-- ============== SUB-NAV (floating bottom-right) ============== -->
+        <div class="sub-nav">
+          <div class="home-progress-card">
+            <div class="scroll-bar">
+              <div class="scroll-cursor"></div>
+            </div>
+          </div>
+          <pre data-card="status"><code><span class="muted">// status</span>
+RM312 / month
+RM84 wasted
+Top 30% efficient</code></pre>
+          <pre data-card="profile"><code><span class="muted">// profile</span>
+width: 24, depth: 18
+roof: pitched, theme: tropical
+residents: 3, cooking: daily</code></pre>
+          <pre data-card="house"><code><span class="muted">// house</span>
+state: closed
+camera: orbit
+click: reveal zone</code></pre>
+          <pre data-card="zones"><code><span class="muted">// zones</span>
+zone: living
+cost: RM58/mo
+swap: eco-aircon -RM22</code></pre>
+          <pre data-card="daily"><code><span class="muted">// daily</span>
+streak: 4 days
+insight: AC +12%
+mission: -RM10 today</code></pre>
+          <pre data-card="social"><code><span class="muted">// social</span>
+rank: top 30%
+friends: 8 ahead
+similar: -RM41 avg</code></pre>
+
+          <!-- Bundle-style monthly bill chart -->
+          <div class="modules-sizes home-section-card text-layout" data-card="modules">
+            <div class="box-heading">
+              <h3>Monthly bill</h3>
+              <div class="modules-bundle-size"><span class="size">RM312</span></div>
+            </div>
+            <div class="modules-sizes-chart chart">
+              <div data-size="92" class="chart-bar color-cyan" title="Aircon RM92"></div>
+              <div data-size="58" class="chart-bar color-blue" title="Kitchen RM58"></div>
+              <div data-size="46" class="chart-bar color-yellow" title="Lighting RM46"></div>
+              <div data-size="42" class="chart-bar color-green" title="Laundry RM42"></div>
+              <div data-size="38" class="chart-bar color-purple" title="Standby RM38"></div>
+              <div data-size="36" class="chart-bar color-red" title="Other RM36"></div>
+            </div>
+            <ul class="modules-list">
+              <li><span class="label-dot dot-cyan"></span>Aircon <span class="size">RM92</span></li>
+              <li><span class="label-dot dot-blue"></span>Kitchen <span class="size">RM58</span></li>
+              <li><span class="label-dot dot-yellow"></span>Lighting <span class="size">RM46</span></li>
+              <li><span class="label-dot dot-green"></span>Laundry <span class="size">RM42</span></li>
+              <li><span class="label-dot dot-purple"></span>Standby <span class="size">RM38</span></li>
+              <li><span class="label-dot dot-red"></span>Other <span class="size">RM36</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ============== FOOTER ============== -->
+        <footer id="site-footer" class="layout-container">
+          <div id="site-footer-content">
+            <div class="footer-row">
+              <div class="footer-block">
+                <strong class="links-list-heading">Engine</strong>
+                <ul class="links-list">
+                  <li><a href="#intro">Home<span class="arrow">→</span></a></li>
+                  <li><a href="#features">Features<span class="arrow">→</span></a></li>
+                  <li><a href="#houseSection">3D House<span class="arrow">→</span></a></li>
+                  <li><a href="#modules">Modules<span class="arrow">→</span></a></li>
+                </ul>
+              </div>
+              <div class="footer-block">
+                <strong class="links-list-heading">Loops</strong>
+                <ul class="links-list">
+                  <li><a href="#daily">Daily<span class="arrow">→</span></a></li>
+                  <li><a href="#social">Social<span class="arrow">→</span></a></li>
+                  <li><a href="#zones">Zones<span class="arrow">→</span></a></li>
+                </ul>
+              </div>
+              <div class="footer-block footer-logo-block">
+                <div class="heading-logo footer-logo">
+                  <a href="#intro">
+                    <span class="logo-mark">E</span>
+                    <span class="logo-word">EnerVision<span class="accent-red-dot">.</span></span>
+                  </a>
+                </div>
+                <div class="footer-copyright">
+                  &copy; 2026 EnerVision AI
+                </div>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </main>
+
+      <div id="engine"></div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

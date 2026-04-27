@@ -1,0 +1,27 @@
+{
+  "name": "enervisionai",
+  "version": "1.0.0",
+  "description": "EnerVision AI is a runnable prototype for a CCTV-based smart home energy optimization system. It simulates:",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aloysius8895/EnerVision_AI.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Aloysius8895/EnerVision_AI/issues"
+  },
+  "homepage": "https://github.com/Aloysius8895/EnerVision_AI#readme",
+  "dependencies": {
+    "animejs": "^4.3.6"
+  }
+}

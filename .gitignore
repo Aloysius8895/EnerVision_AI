@@ -1,0 +1,6 @@
+node_modules/
+__pycache__/
+*.pyc
+.prototype-server-out.log
+.prototype-server-err.log
+prototype/video_style_refs/
